@@ -11,6 +11,12 @@ body {
   color: white;
 }
 
+div#gradient {
+    
+    height: 100%;
+    width: 100%;
+}
+
 .container {
   width: 90%;
   max-width: 900px;
