@@ -1,6 +1,7 @@
 import { useParams, Link, useNavigate } from "react-router-dom"
 import { personagemController } from "../components/controller";
 import '../assets/style.css'
+import { useEffect } from "react";
 
 export function Detalhes() {
 
@@ -8,6 +9,15 @@ export function Detalhes() {
     const navigate = useNavigate();
 
     const personagem = personagemController.buscarPersonagem(nome);
+
+    useEffect (()=>{
+            const el = document.getElementById('gradient');
+
+            const randomColor1 = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+            const randomColor2 = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+
+            el.style.background = `linear-gradient(${randomColor1}, ${randomColor2})`;  
+    }, [])
 
     function editar(nomeAntigo) {
 
@@ -25,7 +35,8 @@ export function Detalhes() {
         navigate("/"); // volta para home
     }
 
-    return (
+    return (<>
+    <body id="gradient">
         <div className="container">
 
             <h1>{personagem?.nome}</h1>
@@ -45,5 +56,7 @@ export function Detalhes() {
 
             </div>
         </div>
+    </body>
+        </>
     )
 }
