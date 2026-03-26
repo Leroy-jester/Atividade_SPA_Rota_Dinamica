@@ -1,14 +1,21 @@
 import { useParams, Link, useNavigate } from "react-router-dom"
 import { personagemController } from "../components/controller";
 import '../assets/style.css'
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export function Detalhes() {
 
     const { nome } = useParams();
     const navigate = useNavigate();
+    const [dados, setDados] = useState(null)
 
     const personagem = personagemController.buscarPersonagem(nome);
+
+    const buscar = () => {
+                fetch(`https://dog.ceo/api/breeds/image/random`)
+                    .then(res => res.json())
+                    .then(data => setDados(data))
+            }
 
     useEffect (()=>{
             const el = document.getElementById('gradient');
@@ -16,7 +23,9 @@ export function Detalhes() {
             const randomColor1 = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
             const randomColor2 = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
 
-            el.style.background = `linear-gradient(${randomColor1}, ${randomColor2})`;  
+            el.style.background = `linear-gradient(${randomColor1}, ${randomColor2})`;
+
+            buscar()
     }, [])
 
     function editar(nomeAntigo) {
@@ -53,6 +62,8 @@ export function Detalhes() {
                         Voltar para Home
                     </button>
                 </Link>
+
+                <img src={dados}/>
 
             </div>
         </div>
